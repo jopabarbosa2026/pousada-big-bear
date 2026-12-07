@@ -165,6 +165,11 @@ e pediu "se inspire no original, mude apenas alguns detalhes".
 - Botões abrem o **WhatsApp direto** (sem quiz), com `data-unidade`; os da
   oferta têm `data-cta` próprio (`romantico-*`, `semana-*`). `noindex,
   follow`, sem canonical, sem link no site principal.
+- **A mensagem do WhatsApp diz de onde veio o contato.** Todos os botões de
+  `/meio-de-semana` mandam "Vim pela *Promoção Domingo a Quinta* do site…";
+  essa marca é só dessa página, para a equipe separar esses contatos dos do
+  site principal (João, 2026-11-06). `/romantico` fala em "página de viagem
+  a dois", inclusive no bloco de preço de semana.
 - Só fato confirmado em `docs/operacao-pousada.md`. Da Big Bear 1, na
   oferta, entram só a hidromassagem da Suíte Master (João, 2026-10-29) e a
   academia e a sauna.

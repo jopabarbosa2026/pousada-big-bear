@@ -83,8 +83,14 @@ function fotos(lista) {
     '<figcaption>' + f.legenda + '</figcaption></figure>').join('\n') + '\n    </div>\n';
 }
 
-const MSG_SEMANA = u => 'Olá! Vi no site a diária de R$ 350 de domingo a quinta e quero reservar na ' + (u === 'big-bear-1' ? 'Big Bear 1' : 'Big Bear 2') + '.';
-const MSG_ROMANTICO = u => 'Olá! Vi no site a página de viagem a dois e quero reservar na ' + (u === 'big-bear-1' ? 'Big Bear 1' : 'Big Bear 2') + '.';
+/* Mensagens pré-preenchidas do WhatsApp. Cada página tem a sua, para a equipe
+   saber de onde veio o contato. "*Promoção Domingo a Quinta*" (em negrito no
+   WhatsApp) é a marca de /meio-de-semana e só aparece lá (João, 2026-11-06). */
+const NOME = { 'big-bear-1': 'Big Bear 1', 'big-bear-2': 'Big Bear 2' };
+const MSG_SEMANA = u => 'Olá! Vim pela *Promoção Domingo a Quinta* do site (' + reais(SEMANA_1A) + ' a 1ª noite e ' +
+  reais(SEMANA_DEMAIS) + ' a partir da 2ª) e quero reservar na ' + NOME[u] + '.';
+const MSG_ROMANTICO = u => 'Olá! Vi no site a página de viagem a dois e quero reservar na ' + NOME[u] + '.';
+const MSG_ROMANTICO_SEMANA = u => 'Olá! Vi no site a página de viagem a dois e quero reservar de domingo a quinta na ' + NOME[u] + '.';
 
 const PAGINAS = [
   {
@@ -127,7 +133,7 @@ const PAGINAS = [
       '\n    </div>\n  </div>\n</section>\n\n' +
       blocoPreco('Romance de domingo a quinta',
         'Diária para o casal, nas duas pousadas, nas noites de domingo a quinta. Fora do fim de semana, Campos do Jordão fica mais tranquila: passeio no seu ritmo e menos espera nos restaurantes.',
-        [botaoWa('big-bear-1', MSG_SEMANA('big-bear-1'), 'romantico-semana', 'Big Bear 1'), botaoWa('big-bear-2', MSG_SEMANA('big-bear-2'), 'romantico-semana', 'Big Bear 2')]) + '\n'
+        [botaoWa('big-bear-1', MSG_ROMANTICO_SEMANA('big-bear-1'), 'romantico-semana', 'Big Bear 1'), botaoWa('big-bear-2', MSG_ROMANTICO_SEMANA('big-bear-2'), 'romantico-semana', 'Big Bear 2')]) + '\n'
   },
   {
     arquivo: 'meio-de-semana.html', id: 'meio-de-semana',
