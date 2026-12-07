@@ -1,6 +1,7 @@
 // Gera as páginas de campanha do Google Ads a partir da home (index.html):
 //   romantico.html       /romantico       viagem a dois
 //   meio-de-semana.html  /meio-de-semana  domingo a quinta: R$ 350 a 1ª noite, R$ 300 a partir da 2ª
+//   dezembro.html        /dezembro        dezembro de domingo a sexta, a partir de R$ 380, sem datas
 //
 // Elas SÃO a home — mesmo topo, menu, cartões, galeria, depoimentos e rodapé —
 // com poucos detalhes trocados: título, texto e fotos do topo, uma seção de
@@ -22,6 +23,10 @@ const path = require('path');
    saem daqui. Também em QUIZ_VALORES (quiz.html) — se mudar, mude nos dois. */
 const SEMANA_1A = 350;
 const SEMANA_DEMAIS = 300;
+/* Campanha de dezembro, noites de domingo a quinta (entrada no domingo,
+   saída até sexta): "a partir de R$ 380", sem datas na página — a recepção
+   confirma datas e valor no WhatsApp (João, 2026-12-07). */
+const DEZEMBRO_A_PARTIR = 380;
 const reais = n => 'R$ ' + n.toLocaleString('pt-BR');
 const totalSemana = n => SEMANA_1A + (n - 1) * SEMANA_DEMAIS;
 
@@ -75,6 +80,20 @@ function blocoPreco(rotulo, texto, botoes) {
     '        </div>\n        <div class="lp-acoes">\n          ' + botoes.join('\n          ') + '\n        </div>\n      </div>\n    </div>\n  </div>\n</section>\n';
 }
 
+/* bloco de preço "a partir de", sem tabela de noites: ao lado, o passo a passo
+   da reserva pelo WhatsApp */
+function blocoAPartir(rotulo, valor, depois, texto, nota, passos, botoes) {
+  return '<section class="sec-pad lp-oferta-preco">\n  <div class="wrap">\n    <div class="lp-preco reveal">\n      <div>\n' +
+    '        <p class="lp-rot">' + rotulo + '</p>\n' +
+    '        <p class="lp-num"><small class="lp-apartir">a partir de</small> ' + reais(valor) + '</p>\n' +
+    '        <p class="lp-depois">' + depois + '</p>\n' +
+    '        <p>' + texto + '</p>\n' +
+    '        <p class="lp-nota">' + nota + '</p>\n' +
+    '      </div>\n      <div>\n        <ol class="lp-passos">\n' +
+    passos.map(s => '          <li>' + s + '</li>\n').join('') +
+    '        </ol>\n        <div class="lp-acoes">\n          ' + botoes.join('\n          ') + '\n        </div>\n      </div>\n    </div>\n  </div>\n</section>\n';
+}
+
 function fotos(lista) {
   return '    <div class="lp-fotos reveal">\n' + lista.map(f =>
     '      <figure><picture><source type="image/avif" sizes="(max-width:760px) 100vw, 33vw" srcset="' + srcset(f.base, 'avif').replace(/, [^,]*1600w/, '') +
@@ -89,7 +108,11 @@ function fotos(lista) {
 const NOME = { 'big-bear-1': 'Big Bear 1', 'big-bear-2': 'Big Bear 2' };
 const MSG_SEMANA = u => 'Olá! Vim pela *Promoção Domingo a Quinta* do site (' + reais(SEMANA_1A) + ' a 1ª noite e ' +
   reais(SEMANA_DEMAIS) + ' a partir da 2ª) e quero reservar na ' + NOME[u] + '.';
-const MSG_ROMANTICO = u => 'Olá! Vi no site a página de viagem a dois e quero reservar na ' + NOME[u] + '.';
+/* "*Promoção Dezembro Domingo a Sexta*" é a marca de /dezembro e só aparece lá
+   (João, 2026-12-07). */
+const MSG_DEZEMBRO = u => 'Olá! Vim pela *Promoção Dezembro Domingo a Sexta* do site (a partir de ' +
+  reais(DEZEMBRO_A_PARTIR) + ') e quero ver as datas livres na ' + NOME[u] + '.';
+const MSG_ROMANTICO = u =>'Olá! Vi no site a página de viagem a dois e quero reservar na ' + NOME[u] + '.';
 const MSG_ROMANTICO_SEMANA = u => 'Olá! Vi no site a página de viagem a dois e quero reservar de domingo a quinta na ' + NOME[u] + '.';
 
 const PAGINAS = [
@@ -161,6 +184,50 @@ const PAGINAS = [
        cartao(ICONE.relogio, 'Saída sem pressa', 'Na Big Bear 2, late checkout até as 14h, sem custo, reservando direto.'),
        cartao(ICONE.academia, 'Academia e sauna', 'Ficam na Big Bear 1 e são de uso comum: hóspedes da Big Bear 2 usam sem agendamento e sem custo.')].join('\n') +
       '\n    </div>\n  </div>\n</section>\n\n'
+  },
+  {
+    arquivo: 'dezembro.html', id: 'dezembro',
+    titulo: 'Dezembro em Campos do Jordão de domingo a sexta, a partir de ' + reais(DEZEMBRO_A_PARTIR) + ' — Pousada Big Bear',
+    descricao: 'Campos do Jordão em dezembro, de domingo a sexta: diária a partir de ' + reais(DEZEMBRO_A_PARTIR) + ' para o casal nas pousadas Big Bear, na Vila Capivari. A recepção confirma datas e valor pelo WhatsApp.',
+    mensagem: MSG_DEZEMBRO,
+    eyebrow: 'Dezembro · domingo a sexta',
+    h1: 'Campos do Jordão em dezembro, de domingo a sexta, a partir de <em style="white-space:nowrap">R$ ' + DEZEMBRO_A_PARTIR + '</em>.',
+    lead: 'A diária para o casal, nas duas pousadas da Vila Capivari, a poucos passos das principais atrações. A recepção confirma as datas e o valor pelo WhatsApp.',
+    acao: 'Consultar datas',
+    seloN: reais(DEZEMBRO_A_PARTIR) + '<small> a diária</small>',
+    seloLbl: 'a partir desse valor, para o casal, de domingo a sexta em dezembro, nas duas pousadas.',
+    seloMini: ['<div><b>1 noite</b><span>mínimo durante a semana</span></div>', '<div><b>8h–11h</b><span>café da manhã brunch</span></div>'],
+    slides: null, // mantém as fotos do topo da home
+    finalH2: 'Dezembro <em>te espera</em>.',
+    oferta: () =>
+      '<!-- ===== DEZEMBRO DE DOMINGO A SEXTA (só nesta página) ===== -->\n<div id="oferta"></div>\n' +
+      blocoAPartir('Dezembro, de domingo a sexta', DEZEMBRO_A_PARTIR,
+        'a diária para o casal.',
+        'Vale nas duas pousadas, nas noites de domingo a quinta: você chega no domingo e pode ficar até a sexta. A recepção passa o valor da sua estadia.',
+        'Para 1 ou 2 pessoas; com 3 ou mais, a equipe passa o valor. Sujeito à disponibilidade.',
+        ['Chame no WhatsApp a pousada da sua escolha.',
+         'Conte quantas noites quer ficar. Durante a semana, a estadia mínima é de 1 noite.',
+         'A recepção confirma as datas livres e o valor.'],
+        [botaoWa('big-bear-1', MSG_DEZEMBRO('big-bear-1'), 'dezembro-preco', 'Consultar na Big Bear 1'), botaoWa('big-bear-2', MSG_DEZEMBRO('big-bear-2'), 'dezembro-preco', 'Consultar na Big Bear 2')]) +
+      '\n<section class="amen sec-pad">\n  <div class="wrap">\n    <div class="sec-head reveal">\n      <span class="eyebrow">Por que vir durante a semana</span>\n' +
+      '      <h2>Dezembro na serra, com mais <em>espaço para você</em></h2>\n    </div>\n    <div class="amen-grid reveal">\n' +
+      [cartao(ICONE.calma, 'Cidade mais tranquila', 'Fora do fim de semana, a Vila Capivari tem menos movimento: passeio no seu ritmo e menos espera nos restaurantes.'),
+       cartao(ICONE.cafe, 'Café da manhã até as 11h', 'Estilo brunch, servido das 8h às 11h, para acordar sem pressa.'),
+       cartao(ICONE.relogio, 'Saída sem pressa', 'Na Big Bear 2, late checkout até as 14h, sem custo, reservando direto.'),
+       cartao(ICONE.academia, 'Academia e sauna', 'Ficam na Big Bear 1 e são de uso comum: hóspedes da Big Bear 2 usam sem agendamento e sem custo.')].join('\n') +
+      '\n    </div>\n  </div>\n</section>\n\n',
+    /* no lugar da galeria completa da home (310 fotos), três fotos: a página
+       fica curta e focada na oferta. Mantém o id="galeria" dos links do menu. */
+    galeria: () =>
+      '<!-- ===== FOTOS (só nesta página; a galeria completa fica na home) ===== -->\n<section class="sec-pad" id="galeria">\n  <div class="wrap">\n' +
+      '    <div class="sec-head reveal">\n      <span class="eyebrow">Galeria</span>\n      <h2>Um pouco das <em>duas pousadas</em></h2>\n' +
+      '      <p>Todas as fotos, separadas por pousada, estão na <a href="/#galeria">galeria completa</a>.</p>\n    </div>\n' +
+      fotos([
+        Object.assign(foto('bb2', 'img-4661', 960, 1280, 'Suíte da Pousada Big Bear 2'), { legenda: 'Suíte da Big Bear 2' }),
+        Object.assign(foto('bb1', 'jv3a0075', 960, 1440, 'Café da manhã estilo brunch da Pousada Big Bear 1'), { legenda: 'Café da manhã brunch da Big Bear 1' }),
+        Object.assign(foto('bb1', 'grdr-2026-09-03-204135c5c5910925fd', 960, 1440, 'Vila Capivari iluminada, a poucos metros da pousada'), { legenda: 'Vila Capivari, a poucos metros' })
+      ]) +
+      '  </div>\n</section>\n\n'
   }
 ];
 
@@ -203,6 +270,9 @@ for (const p of PAGINAS) {
     h = trocar(h, new RegExp('(api\\.whatsapp\\.com/send\\?phone=' + WA[u] + '&amp;text=)[^"]*', 'g'), '$1' + texto(p.mensagem(u)), 'WhatsApp da ' + u);
   }
   h = trocar(h, '<!-- ===== SOBRE ===== -->', p.oferta() + '<!-- ===== SOBRE ===== -->', 'seção de oferta');
+  if (p.galeria) {
+    h = trocar(h, /<!-- ===== GALERIA ===== -->[\s\S]*?(?=<!-- ===== DEPOIMENTOS ===== -->)/, p.galeria(), 'galeria');
+  }
   h = trocar(h, '<h2>A serra <em>te espera</em>.</h2>', '<h2>' + p.finalH2 + '</h2>', 'chamada final');
   h = trocar(h, 'id: "home",', 'id: "' + p.id + '",', 'PAGINA.id');
 

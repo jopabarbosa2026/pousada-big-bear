@@ -1,5 +1,5 @@
 /* =============================================================================
-   Páginas de campanha (/romantico, /meio-de-semana), geradas a partir da home
+   Páginas de campanha (/romantico, /meio-de-semana, /dezembro), geradas a partir da home
    por scripts/monta-campanhas.js. Tudo vem de estilo.css; aqui ficam só as
    peças novas: o bloco de preço e a faixa de fotos da oferta.
    ========================================================================== */
@@ -36,3 +36,10 @@
 .lp-fotos img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:18px;display:block}
 .lp-fotos figcaption{font-size:.8rem;color:#7a7a70;margin-top:8px;text-align:center}
 @media(max-width:760px){.lp-fotos{grid-template-columns:1fr 1fr}.lp-fotos figure:last-child{display:none}}
+
+/* passo a passo da reserva (/dezembro) */
+.lp-num .lp-apartir{display:block;margin-bottom:6px}
+.lp-passos{list-style:none;counter-reset:passo;display:grid;gap:8px;margin:0;padding:0}
+.lp-passos li{counter-increment:passo;display:flex;gap:12px;align-items:baseline;
+  background:rgba(255,255,255,.07);border-radius:12px;padding:12px 16px;color:rgba(246,241,231,.9);line-height:1.5}
+.lp-passos li::before{content:counter(passo);font-family:var(--serif);font-size:1.35rem;color:#e9c9ac;min-width:1ch}

@@ -220,6 +220,12 @@ mostra "valor sob consulta" — nunca estima.
   equipe e não aparece no quiz.
 - **Só casal (1 ou 2 pessoas) tem valor.** 3, 4 ou mais pessoas: sob consulta.
 
+**Campanha de dezembro** (página `/dezembro`, João, 2026-12-07): domingo a
+sexta em dezembro, **a partir de R$ 380** a diária para o casal. A página não
+cita datas; a recepção confirma datas livres e valor pelo WhatsApp.
+**Pendente:** `/meio-de-semana`, `/romantico` e o quiz seguem mostrando
+R$ 350 / R$ 300 também para dezembro — o João decide se ajusta.
+
 **Fim de semana** — pacote de 2 diárias (noites de sexta e sábado), tarifa
 do plano:
 
