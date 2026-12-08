@@ -170,7 +170,7 @@ e pediu "se inspire no original, mude apenas alguns detalhes".
   essa marca é só dessa página, para a equipe separar esses contatos dos do
   site principal (João, 2026-11-06). `/romantico` fala em "página de viagem
   a dois", inclusive no bloco de preço de semana.
-- **`/dezembro`** (2026-12-07): domingo a sexta, "a partir de R$ 380", sem
+- **`/dezembro`** (2026-12-07): domingo a sexta, "a partir de R$ 450", sem
   datas na página. Marca no WhatsApp: "*Promoção Dezembro Domingo a Sexta*".
   `data-cta` da oferta: `dezembro-preco`. No lugar da galeria completa tem só
   três fotos. Passada a temporada, tirar do ar ou atualizar.

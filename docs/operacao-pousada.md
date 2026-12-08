@@ -221,7 +221,7 @@ mostra "valor sob consulta" — nunca estima.
 - **Só casal (1 ou 2 pessoas) tem valor.** 3, 4 ou mais pessoas: sob consulta.
 
 **Campanha de dezembro** (página `/dezembro`, João, 2026-12-07): domingo a
-sexta em dezembro, **a partir de R$ 380** a diária para o casal. A página não
+sexta em dezembro, **a partir de R$ 450** a diária para o casal. A página não
 cita datas; a recepção confirma datas livres e valor pelo WhatsApp.
 **Pendente:** `/meio-de-semana`, `/romantico` e o quiz seguem mostrando
 R$ 350 / R$ 300 também para dezembro — o João decide se ajusta.

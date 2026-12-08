@@ -1,7 +1,7 @@
 // Gera as páginas de campanha do Google Ads a partir da home (index.html):
 //   romantico.html       /romantico       viagem a dois
 //   meio-de-semana.html  /meio-de-semana  domingo a quinta: R$ 350 a 1ª noite, R$ 300 a partir da 2ª
-//   dezembro.html        /dezembro        dezembro de domingo a sexta, a partir de R$ 380, sem datas
+//   dezembro.html        /dezembro        dezembro de domingo a sexta, a partir de R$ 450, sem datas
 //
 // Elas SÃO a home — mesmo topo, menu, cartões, galeria, depoimentos e rodapé —
 // com poucos detalhes trocados: título, texto e fotos do topo, uma seção de
@@ -24,9 +24,9 @@ const path = require('path');
 const SEMANA_1A = 350;
 const SEMANA_DEMAIS = 300;
 /* Campanha de dezembro, noites de domingo a quinta (entrada no domingo,
-   saída até sexta): "a partir de R$ 380", sem datas na página — a recepção
+   saída até sexta): "a partir de R$ 450", sem datas na página — a recepção
    confirma datas e valor no WhatsApp (João, 2026-12-07). */
-const DEZEMBRO_A_PARTIR = 380;
+const DEZEMBRO_A_PARTIR = 450;
 const reais = n => 'R$ ' + n.toLocaleString('pt-BR');
 const totalSemana = n => SEMANA_1A + (n - 1) * SEMANA_DEMAIS;
 
