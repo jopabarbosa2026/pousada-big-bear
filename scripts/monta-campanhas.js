@@ -1,7 +1,7 @@
 // Gera as páginas de campanha do Google Ads a partir da home (index.html):
 //   romantico.html       /romantico       viagem a dois
 //   meio-de-semana.html  /meio-de-semana  domingo a quinta: R$ 350 a 1ª noite, R$ 300 a partir da 2ª
-//   dezembro.html        /dezembro        dezembro de domingo a sexta, a partir de R$ 450, sem datas
+//   dezembro.html        /dezembro        dezembro de domingo a quinta, a partir de R$ 450, sem datas
 //
 // Elas SÃO a home — mesmo topo, menu, cartões, galeria, depoimentos e rodapé —
 // com poucos detalhes trocados: título, texto e fotos do topo, uma seção de
@@ -108,9 +108,9 @@ function fotos(lista) {
 const NOME = { 'big-bear-1': 'Big Bear 1', 'big-bear-2': 'Big Bear 2' };
 const MSG_SEMANA = u => 'Olá! Vim pela *Promoção Domingo a Quinta* do site (' + reais(SEMANA_1A) + ' a 1ª noite e ' +
   reais(SEMANA_DEMAIS) + ' a partir da 2ª) e quero reservar na ' + NOME[u] + '.';
-/* "*Promoção Dezembro Domingo a Sexta*" é a marca de /dezembro e só aparece lá
+/* "*Promoção Dezembro Domingo a Quinta*" é a marca de /dezembro e só aparece lá
    (João, 2026-12-07). */
-const MSG_DEZEMBRO = u => 'Olá! Vim pela *Promoção Dezembro Domingo a Sexta* do site (a partir de ' +
+const MSG_DEZEMBRO = u => 'Olá! Vim pela *Promoção Dezembro Domingo a Quinta* do site (a partir de ' +
   reais(DEZEMBRO_A_PARTIR) + ') e quero ver as datas livres na ' + NOME[u] + '.';
 const MSG_ROMANTICO = u =>'Olá! Vi no site a página de viagem a dois e quero reservar na ' + NOME[u] + '.';
 const MSG_ROMANTICO_SEMANA = u => 'Olá! Vi no site a página de viagem a dois e quero reservar de domingo a quinta na ' + NOME[u] + '.';
@@ -187,21 +187,21 @@ const PAGINAS = [
   },
   {
     arquivo: 'dezembro.html', id: 'dezembro',
-    titulo: 'Dezembro em Campos do Jordão de domingo a sexta, a partir de ' + reais(DEZEMBRO_A_PARTIR) + ' — Pousada Big Bear',
-    descricao: 'Campos do Jordão em dezembro, de domingo a sexta: diária a partir de ' + reais(DEZEMBRO_A_PARTIR) + ' para o casal nas pousadas Big Bear, na Vila Capivari. A recepção confirma datas e valor pelo WhatsApp.',
+    titulo: 'Dezembro em Campos do Jordão de domingo a quinta, a partir de ' + reais(DEZEMBRO_A_PARTIR) + ' — Pousada Big Bear',
+    descricao: 'Campos do Jordão em dezembro, de domingo a quinta: diária a partir de ' + reais(DEZEMBRO_A_PARTIR) + ' para o casal nas pousadas Big Bear, na Vila Capivari. A recepção confirma datas e valor pelo WhatsApp.',
     mensagem: MSG_DEZEMBRO,
-    eyebrow: 'Dezembro · domingo a sexta',
-    h1: 'Campos do Jordão em dezembro, de domingo a sexta, a partir de <em style="white-space:nowrap">R$ ' + DEZEMBRO_A_PARTIR + '</em>.',
+    eyebrow: 'Dezembro · domingo a quinta',
+    h1: 'Campos do Jordão em dezembro, de domingo a quinta, a partir de <em style="white-space:nowrap">R$ ' + DEZEMBRO_A_PARTIR + '</em>.',
     lead: 'A diária para o casal, nas duas pousadas da Vila Capivari, a poucos passos das principais atrações. A recepção confirma as datas e o valor pelo WhatsApp.',
     acao: 'Consultar datas',
     seloN: reais(DEZEMBRO_A_PARTIR) + '<small> a diária</small>',
-    seloLbl: 'a partir desse valor, para o casal, de domingo a sexta em dezembro, nas duas pousadas.',
+    seloLbl: 'a partir desse valor, para o casal, de domingo a quinta em dezembro, nas duas pousadas.',
     seloMini: ['<div><b>1 noite</b><span>mínimo durante a semana</span></div>', '<div><b>8h–11h</b><span>café da manhã brunch</span></div>'],
     slides: null, // mantém as fotos do topo da home
     finalH2: 'Dezembro <em>te espera</em>.',
     oferta: () =>
-      '<!-- ===== DEZEMBRO DE DOMINGO A SEXTA (só nesta página) ===== -->\n<div id="oferta"></div>\n' +
-      blocoAPartir('Dezembro, de domingo a sexta', DEZEMBRO_A_PARTIR,
+      '<!-- ===== DEZEMBRO DE DOMINGO A QUINTA (só nesta página) ===== -->\n<div id="oferta"></div>\n' +
+      blocoAPartir('Dezembro, de domingo a quinta', DEZEMBRO_A_PARTIR,
         'a diária para o casal.',
         'Vale nas duas pousadas, nas noites de domingo a quinta: você chega no domingo e pode ficar até a sexta. A recepção passa o valor da sua estadia.',
         'Para 1 ou 2 pessoas; com 3 ou mais, a equipe passa o valor. Sujeito à disponibilidade.',
